@@ -1,0 +1,32 @@
+﻿<div class="page">
+  <h2 class="page-title">Tài chính</h2>
+  <div class="summary-grid" *ngIf="summary">
+    <div class="sum-card">
+      <div class="sum-label">Tổng thu</div>
+      <div class="sum-val green">{{summary.income | number}}đ</div>
+    </div>
+    <div class="sum-card">
+      <div class="sum-label">Tổng chi</div>
+      <div class="sum-val red">{{summary.expense | number}}đ</div>
+    </div>
+    <div class="sum-card">
+      <div class="sum-label">Số dư</div>
+      <div class="sum-val blue">{{summary.balance | number}}đ</div>
+    </div>
+  </div>
+  <div *ngIf="loading" class="loading">Đang tải...</div>
+  <table *ngIf="!loading && transactions.length" class="table">
+    <thead>
+      <tr><th>Ngày</th><th>Loại</th><th>Mô tả</th><th>Số tiền</th></tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let t of transactions">
+        <td>{{t.date}}</td>
+        <td>{{t.type === "income" ? "Thu" : "Chi"}}</td>
+        <td>{{t.description}}</td>
+        <td>{{t.amount | number}}đ</td>
+      </tr>
+    </tbody>
+  </table>
+  <div *ngIf="!loading && !transactions.length" class="empty">Chưa có giao dịch</div>
+</div>

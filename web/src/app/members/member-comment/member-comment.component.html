@@ -1,0 +1,37 @@
+<div style="padding:24px;min-width:360px">
+  <div style="display:flex;justify-content:space-between;align-items:start;margin-bottom:20px">
+    <div style="display:flex;gap:14px;align-items:center">
+      <img [src]="member.avatarUrl || 'assets/fc.png'"
+           style="width:56px;height:56px;border-radius:50%;object-fit:cover;flex-shrink:0;border:3px solid #E6F4F4"/>
+      <div>
+        <div style="font-size:16px;font-weight:600;margin-bottom:2px">{{member.name}}</div>
+        <div style="font-size:12px;color:#6B7280;margin-bottom:6px">{{member.email}}</div>
+      </div>
+    </div>
+    <button (click)="closed.emit()" style="background:none;border:none;font-size:20px;cursor:pointer;color:#6B7280">&times;</button>
+  </div>
+
+  <div style="border-top:1px solid #E5E7EB;padding-top:16px">
+    <h4 style="font-size:13px;font-weight:700;margin-bottom:12px;color:#374151">
+      <i class="fa fa-cloud" style="color:#2563eb;margin-right:6px"></i>Ghi chú nội bộ
+    </h4>
+    <div *ngIf="canComment" style="display:flex;flex-direction:column;gap:6px;margin-bottom:14px">
+      <textarea [(ngModel)]="newComment" placeholder="Thêm ghi chú..." rows="2"
+        style="padding:8px 12px;border:1.5px solid #E5E7EB;border-radius:8px;font-size:13px;resize:none;font-family:inherit;outline:none;color:#111827"></textarea>
+      <button (click)="addComment()" [disabled]="saving||!newComment.trim()"
+        class="btn-primary" style="align-self:flex-end;font-size:12px;padding:6px 14px">
+        {{saving ? "Đang lưu..." : "Lưu ghi chú"}}
+      </button>
+    </div>
+    <div *ngIf="loading" class="loading">Đang tải...</div>
+    <div *ngFor="let c of comments"
+         style="padding:10px 12px;border-radius:8px;background:#F9FAFB;border:1px solid #E5E7EB;margin-bottom:8px">
+      <div style="display:flex;gap:8px;margin-bottom:4px">
+        <span style="font-size:12px;font-weight:600;color:#006b68">{{c.authorName}}</span>
+        <span style="font-size:11px;color:#9CA3AF">{{c.createdAt | date:"dd/MM/yyyy HH:mm"}}</span>
+      </div>
+      <div style="font-size:13px;color:#374151;line-height:1.5">{{c.content}}</div>
+    </div>
+    <div *ngIf="!loading && !comments.length" class="empty">Chưa có ghi chú nào</div>
+  </div>
+</div>

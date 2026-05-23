@@ -1,0 +1,83 @@
+﻿
+<div style="padding:24px;min-width:400px;position:relative">
+  <button (click)="closed.emit()" style="background:none;border:none;font-size:22px;cursor:pointer;color:#6B7280;position:absolute;right:18px;top:18px;z-index:2">&times;</button>
+
+
+  <!-- Avatar/Name/Email block always on top -->
+  <div style="display:flex;gap:18px;align-items:center;margin-bottom:18px">
+    <img [src]="member.avatarUrl || 'assets/fc.png'" style="width:64px;height:64px;border-radius:50%;object-fit:cover;border:3px solid #E6F4F4"/>
+    <div>
+      <div style="font-size:18px;font-weight:700;margin-bottom:2px">{{member.name}}</div>
+      <div style="font-size:13px;color:#6B7280;margin-bottom:6px">{{member.email}}</div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap">
+        <span style="background:#E6F4F4;color:#005250;padding:2px 10px;border-radius:10px;font-size:12px;font-weight:600">{{member.title || 'Thành viên'}}</span>
+        <span style="background:#006b68;color:#fff;padding:2px 10px;border-radius:10px;font-size:12px;font-weight:600">Rating {{member.rating}}</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Tabs -->
+  <div style="margin-bottom:18px">
+    <div style="display:flex;gap:0">
+      <button (click)="tab=1" [ngClass]="{active: tab===1}" style="flex:1;padding:10px 0;border:none;background:none;font-weight:600;font-size:14px;border-bottom:2.5px solid #E5E7EB;cursor:pointer" [style.borderBottomColor]="tab===1?'#006b68':'#E5E7EB'">Thông tin</button>
+      <button (click)="tab=2" [ngClass]="{active: tab===2}" style="flex:1;padding:10px 0;border:none;background:none;font-weight:600;font-size:14px;border-bottom:2.5px solid #E5E7EB;cursor:pointer" [style.borderBottomColor]="tab===2?'#006b68':'#E5E7EB'">Lịch sử tài chính</button>
+      <button (click)="tab=3" [ngClass]="{active: tab===3}" style="flex:1;padding:10px 0;border:none;background:none;font-weight:600;font-size:14px;border-bottom:2.5px solid #E5E7EB;cursor:pointer" [style.borderBottomColor]="tab===3?'#006b68':'#E5E7EB'">Thống kê cá nhân</button>
+    </div>
+  </div>
+
+  <!-- Tab content -->
+  <div *ngIf="tab===1">
+    <div class="mf-wrap" style="box-shadow:none;padding:0;margin-bottom:0">
+      <div class="mf-grid" style="margin-bottom:0">
+        <div class="mf-field full"><label>Họ tên</label><div class="mf-value">{{member.name}}</div></div>
+        <div class="mf-field"><label>Email</label><div class="mf-value">{{member.email}}</div></div>
+        <div class="mf-field"><label>Số điện thoại</label><div class="mf-value">{{member.phone}}</div></div>
+        <div class="mf-field"><label>Vị trí thi đấu</label><div class="mf-value">{{member.position}}</div></div>
+        <div class="mf-field"><label>Vai trò CLB</label><div class="mf-value">{{member.title}}</div></div>
+        <div class="mf-field"><label>Quyền hệ thống</label><div class="mf-value">{{member.role}}</div></div>
+        <div class="mf-field"><label>Rating</label><div class="mf-value">{{member.rating}}</div></div>
+        <div class="mf-field"><label>Ngày gia nhập</label><div class="mf-value">{{member.joined_date | date:'dd/MM/yyyy'}}</div></div>
+        <div class="mf-field"><label>Trạng thái</label><div class="mf-value">{{member.status}}</div></div>
+        <div class="mf-field full"><label>Ghi chú</label><div class="mf-value">{{member.note}}</div></div>
+      </div>
+    </div>
+  </div>
+
+  <div *ngIf="tab===2">
+    <h4 style="font-size:13px;font-weight:700;margin-bottom:12px;color:#374151">
+      <i class="fa fa-history" style="color:#2563eb;margin-right:6px"></i>Lịch sử tài chính cá nhân
+    </h4>
+    <table style="width:100%;font-size:13px;background:#F9FAFB;border-radius:8px;overflow:hidden">
+      <thead>
+        <tr style="background:#E5E7EB">
+          <th style="padding:6px 8px;text-align:left">Ngày</th>
+          <th style="padding:6px 8px;text-align:left">Loại</th>
+          <th style="padding:6px 8px;text-align:right">Số tiền</th>
+          <th style="padding:6px 8px;text-align:left">Ghi chú</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let f of financeHistory">
+          <td style="padding:6px 8px">{{f.date | date:'dd/MM/yyyy'}}</td>
+          <td style="padding:6px 8px">{{f.type}}</td>
+          <td style="padding:6px 8px;text-align:right" [ngStyle]="{'color': f.amount < 0 ? '#dc2626' : '#059669'}">{{f.amount | number}}₫</td>
+          <td style="padding:6px 8px">{{f.note}}</td>
+        </tr>
+        <tr *ngIf="!financeHistory.length">
+          <td colspan="4" style="text-align:center;color:#9CA3AF;padding:10px">Chưa có dữ liệu</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div *ngIf="tab===3">
+    <h4 style="font-size:13px;font-weight:700;margin-bottom:12px;color:#374151">
+      <i class="fa fa-chart-bar" style="color:#2563eb;margin-right:6px"></i>Thống kê cá nhân
+    </h4>
+    <div style="color:#6B7280;font-size:13px">(Đang phát triển...)</div>
+  </div>
+
+  <!-- Modal bottom: Cancel button always at bottom -->
+  <div style="display:flex;justify-content:flex-end;gap:10px;margin-top:32px">
+    <button (click)="closed.emit()" type="button" class="btn-cancel">Hủy</button>
+  </div>

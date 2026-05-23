@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 64" width="320" height="64">
+  <defs>
+    <clipPath id="sh">
+      <path d="M32 4 L58 14 L58 36 Q58 52 32 62 Q6 52 6 36 L6 14 Z"/>
+    </clipPath>
+  </defs>
+
+  <!-- Mini shield -->
+  <path d="M32 4 L58 14 L58 36 Q58 52 32 62 Q6 52 6 36 L6 14 Z"
+        fill="#00713C" stroke="#F5A623" stroke-width="2"/>
+  <path d="M32 10 L52 18 L52 36 Q52 50 32 58 Q12 50 12 36 L12 18 Z"
+        fill="none" stroke="#F5A623" stroke-width="0.8" opacity="0.5"/>
+
+  <!-- B letter in shield -->
+  <text x="32" y="36"
+        font-family="Arial Black" font-weight="900"
+        font-size="24" fill="white"
+        text-anchor="middle" dominant-baseline="central">B</text>
+
+  <!-- Gold bar -->
+  <rect x="6" y="48" width="52" height="3" rx="1" fill="#F5A623" opacity="0.8"/>
+
+  <!-- Club name -->
+  <text x="74" y="26"
+        font-family="Arial Black" font-weight="900"
+        font-size="22" fill="#00713C"
+        dominant-baseline="central" letter-spacing="1">BSDC</text>
+
+  <text x="74" y="46"
+        font-family="Arial" font-weight="400"
+        font-size="13" fill="#F5A623"
+        dominant-baseline="central" letter-spacing="2">FOOTBALL CLUB</text>
+
+  <!-- Divider line -->
+  <line x1="164" y1="16" x2="164" y2="50"
+        stroke="#E5E7EB" stroke-width="1"/>
+
+  <!-- Tagline -->
+  <text x="174" y="28"
+        font-family="Arial" font-size="10" fill="#6B7280"
+        dominant-baseline="central">Đoàn kết · Đam mê</text>
+  <text x="174" y="42"
+        font-family="Arial" font-size="10" fill="#6B7280"
+        dominant-baseline="central">Chiến thắng</text>
+</svg>

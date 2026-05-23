@@ -1,0 +1,103 @@
+﻿<div class="page">
+  <div class="page-header">
+    <div>
+      <h2>Danh sách thành viên</h2>
+      <div style="display:flex;gap:8px;margin-top:6px;flex-wrap:wrap">
+        <span style="background:#E6F4F4;color:#005250;padding:2px 10px;border-radius:10px;font-size:11px;font-weight:600">{{activeCount}} hoạt động</span>
+        <span style="background:#FEF4D6;color:#92610A;padding:2px 10px;border-radius:10px;font-size:11px;font-weight:600">{{inactiveCount}} ít HĐ</span>
+        <span style="background:#FEE2E2;color:#DC2626;padding:2px 10px;border-radius:10px;font-size:11px;font-weight:600">{{bannedCount}} bị ban</span>
+      </div>
+    </div>
+    <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
+      <input type="text" placeholder="Tìm kiếm..." (input)="onSearch($any($event.target).value)"
+             style="padding:8px 12px;border:1.5px solid #E5E7EB;border-radius:8px;font-size:13px;width:200px"/>
+      <button *ngIf="isadmin || ismanager" (click)="showForm=true;selectedMember=null" class="btn-primary">
+        + Thêm thành viên
+      </button>
+    </div>
+  </div>
+
+  <div *ngIf="error"   class="error">{{error}}</div>
+  <div *ngIf="loading" class="loading">Đang tải...</div>
+
+  <div *ngIf="!loading" class="grid-wrap ag-theme-alpine">
+    <ag-grid-angular
+      style="width:100%"
+      [rowData]="members"
+      [columnDefs]="colDefs"
+      [defaultColDef]="defaultColDef"
+      [pagination]="true"
+      [paginationPageSize]="20"
+      [domLayout]="'autoHeight'"
+      [rowHeight]="70"
+      (gridReady)="onGridReady($event)">
+    </ag-grid-angular>
+  </div>
+</div>
+
+<div class="modal-overlay" *ngIf="showForm" (click)="showForm=false;selectedMember=null">
+  <div class="modal-box" (click)="$event.stopPropagation()">
+    <app-member-form [member]="selectedMember" [isAdminMode]="isadmin" [isManagerMode]="ismanager" (saved)="onFormSaved()" (cancelled)="showForm=false;selectedMember=null"></app-member-form>
+  </div>
+</div>
+
+<div class="modal-overlay" *ngIf="selectedMember && !showForm" (click)="selectedMember=null">
+  <div class="modal-box" (click)="$event.stopPropagation()">
+    <app-member-detail [member]="selectedMember" (closed)="selectedMember=null"></app-member-detail>
+  </div>
+</div>
+
+<!-- Note quick-entry modal -->
+<div class="modal-overlay" *ngIf="noteTarget" (click)="noteTarget=null">
+  <div class="modal-box modal-note" (click)="$event.stopPropagation()">
+    <div style="display:flex;justify-content:space-between;align-items:center;padding:18px 20px 12px;border-bottom:1px solid #E5E7EB">
+      <div style="display:flex;gap:12px;align-items:center">
+        <img [src]="noteTarget.avatarUrl || 'assets/fc.png'"
+             onerror="this.src='assets/fc.png'"
+             style="width:42px;height:42px;border-radius:50%;object-fit:cover;border:2px solid #E6F4F4;flex-shrink:0"/>
+        <div>
+          <div style="font-size:14px;font-weight:700;color:#111827">{{noteTarget.name}}</div>
+          <div style="font-size:12px;color:#6B7280">{{noteTarget.email}}</div>
+        </div>
+      </div>
+      <button (click)="noteTarget=null"
+        style="background:none;border:none;font-size:22px;cursor:pointer;color:#6B7280;line-height:1;padding:2px 8px;border-radius:4px">&times;</button>
+    </div>
+
+    <div style="padding:16px 20px 20px">
+      <h4 style="font-size:13px;font-weight:700;color:#374151;margin:0 0 12px">
+        <i class="fa fa-cloud" style="color:#2563eb;margin-right:6px"></i>Ghi chú nội bộ
+      </h4>
+
+      <div style="display:flex;flex-direction:column;gap:6px;margin-bottom:16px">
+        <textarea [(ngModel)]="noteText" placeholder="Nhập nội dung ghi chú..." rows="3"
+          style="padding:10px 12px;border:1.5px solid #E5E7EB;border-radius:8px;font-size:13px;resize:none;font-family:inherit;outline:none;color:#111827;transition:border-color .15s"
+          (focus)="$any($event.target).style.borderColor='#006b68'"
+          (blur)="$any($event.target).style.borderColor='#E5E7EB'"></textarea>
+        <div style="display:flex;justify-content:flex-end">
+          <button type="button" (click)="submitNote()"
+            [disabled]="savingNote || !noteText.trim()"
+            class="btn-primary" style="font-size:12px;padding:6px 16px">
+            {{savingNote ? "Đang lưu..." : "Lưu ghi chú"}}
+          </button>
+        </div>
+      </div>
+
+      <div *ngIf="loadingNoteComments" class="loading" style="padding:12px 0">Đang tải...</div>
+
+      <div *ngFor="let c of noteComments"
+           style="padding:10px 12px;border-radius:8px;background:#F9FAFB;border:1px solid #E5E7EB;margin-bottom:8px">
+        <div style="display:flex;justify-content:space-between;margin-bottom:4px">
+          <span style="font-size:12px;font-weight:600;color:#006b68">{{c.authorName}}</span>
+          <span style="font-size:11px;color:#9CA3AF">{{c.createdAt | date:"dd/MM/yyyy HH:mm"}}</span>
+        </div>
+        <div style="font-size:13px;color:#374151;line-height:1.5">{{c.content}}</div>
+      </div>
+
+      <div *ngIf="!loadingNoteComments && !noteComments.length"
+           style="text-align:center;padding:20px 0;color:#9CA3AF;font-size:13px">
+        Chưa có ghi chú nào
+      </div>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,251 @@
+.mf-wrap {
+  padding: 24px;
+  max-height: 85vh;
+  overflow-y: auto;
+}
+
+.mf-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+
+  h3 {
+    font-size: 16px;
+    font-weight: 700;
+    color: #006b68;
+    margin: 0;
+  }
+}
+
+.mf-close {
+  background: none;
+  border: none;
+  font-size: 22px;
+  cursor: pointer;
+  color: #6B7280;
+  line-height: 1;
+  padding: 2px 6px;
+  border-radius: 4px;
+
+  &:hover { background: #F3F4F6; color: #111827; }
+}
+
+.mf-error-banner {
+  background: #FEE2E2;
+  color: #DC2626;
+  padding: 10px 14px;
+  border-radius: 7px;
+  font-size: 13px;
+  margin-bottom: 16px;
+  border: 1px solid #FECACA;
+}
+
+.mf-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px 18px;
+}
+
+.mf-field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+
+  &.full { grid-column: 1 / -1; }
+
+  label {
+    font-size: 12px;
+    font-weight: 600;
+    color: #374151;
+  }
+
+  input, select {
+    padding: 8px 10px;
+    border: 1.5px solid #E5E7EB;
+    border-radius: 7px;
+    font-size: 13px;
+    color: #111827;
+    background: #fff;
+    outline: none;
+    transition: border-color 0.15s, box-shadow 0.15s;
+
+    &:focus {
+      border-color: #006b68;
+      box-shadow: 0 0 0 3px rgba(0, 107, 104, 0.1);
+    }
+
+    &.is-invalid {
+      border-color: #DC2626;
+      &:focus { box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.1); }
+    }
+
+    &:disabled { background: #F9FAFB; color: #6B7280; cursor: not-allowed; }
+  }
+
+  input[type="date"] {
+    cursor: pointer;
+  }
+}
+
+.req {
+  color: #DC2626;
+  margin-left: 1px;
+}
+
+.hint {
+  color: #9CA3AF;
+  font-weight: 400;
+  font-size: 11px;
+}
+
+.err-msg {
+  font-size: 11px;
+  color: #DC2626;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+
+  &::before {
+    content: "⚠";
+    font-size: 10px;
+  }
+}
+
+/* Vị trí thi đấu — checkbox group */
+.pos-group {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  padding: 4px 0;
+}
+
+.pos-item {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  cursor: pointer;
+  font-weight: 400 !important;
+
+  input[type="checkbox"] {
+    width: 16px;
+    height: 16px;
+    cursor: pointer;
+    accent-color: #006b68;
+    border: none;
+    padding: 0;
+    box-shadow: none;
+    flex-shrink: 0;
+
+    &:focus { box-shadow: none; }
+  }
+
+  .pos-badge {
+    color: #fff;
+    padding: 3px 12px;
+    border-radius: 10px;
+    font-size: 12px;
+    font-weight: 600;
+    user-select: none;
+    transition: opacity 0.15s;
+  }
+
+  &:has(input:not(:checked)) .pos-badge {
+    opacity: 0.4;
+  }
+}
+
+.mf-footer {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-top: 22px;
+  padding-top: 16px;
+  border-top: 1px solid #F3F4F6;
+}
+
+/* Ghi chú nội bộ */
+.mf-comments {
+  margin-top: 20px;
+  padding-top: 18px;
+  border-top: 2px dashed #E5E7EB;
+}
+
+.mf-comments-title {
+  font-size: 13px;
+  font-weight: 700;
+  color: #374151;
+  margin: 0 0 12px;
+
+  i { color: #2563eb; margin-right: 6px; }
+}
+
+.mf-comment-input {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: 14px;
+}
+
+.mf-comment-textarea {
+  padding: 8px 12px;
+  border: 1.5px solid #E5E7EB;
+  border-radius: 8px;
+  font-size: 13px;
+  resize: none;
+  font-family: inherit;
+  color: #111827;
+  background: #fff;
+  outline: none;
+  transition: border-color 0.15s, box-shadow 0.15s;
+
+  &:focus {
+    border-color: #006b68;
+    box-shadow: 0 0 0 3px rgba(0, 107, 104, 0.1);
+  }
+}
+
+.mf-comment-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  max-height: 240px;
+  overflow-y: auto;
+}
+
+.mf-comment-item {
+  padding: 10px 12px;
+  background: #F9FAFB;
+  border: 1px solid #E5E7EB;
+  border-radius: 8px;
+}
+
+.mf-comment-meta {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 4px;
+}
+
+.mf-comment-author {
+  font-size: 12px;
+  font-weight: 600;
+  color: #006b68;
+}
+
+.mf-comment-time {
+  font-size: 11px;
+  color: #9CA3AF;
+}
+
+.mf-comment-content {
+  font-size: 13px;
+  color: #374151;
+  line-height: 1.5;
+}
+
+.mf-comment-empty {
+  text-align: center;
+  padding: 14px 0;
+  color: #9CA3AF;
+  font-size: 13px;
+}

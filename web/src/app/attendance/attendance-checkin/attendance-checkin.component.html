@@ -1,0 +1,23 @@
+﻿<div class="page">
+  <h2 class="page-title">Điểm danh</h2>
+  <div class="card" *ngIf="!checkedIn && currentMatchId">
+    <p>Trận: <strong>{{currentMatchId}}</strong></p>
+    <div class="btn-group">
+      <button (click)="checkin('join')"   class="btn-join"   [disabled]="loading">Tham gia</button>
+      <button (click)="checkin('absent')" class="btn-absent" [disabled]="loading">Vắng mặt</button>
+    </div>
+  </div>
+  <div class="card" *ngIf="checkedIn">
+    <p>{{checkedIn === "join" ? "Đã đăng ký tham gia!" : "Đã ghi nhận vắng mặt"}}</p>
+  </div>
+  <div class="card" *ngIf="!currentMatchId && !loading">
+    <p class="empty">Chưa có trận đấu nào</p>
+  </div>
+  <div class="card" *ngIf="attendance.length">
+    <h3>Danh sách ({{joinCount}} tham gia)</h3>
+    <div *ngFor="let a of attendance" class="player-item">
+      <span>{{a.playerId}}</span>
+      <span>{{a.status === "join" ? "Tham gia" : "Vắng"}}</span>
+    </div>
+  </div>
+</div>

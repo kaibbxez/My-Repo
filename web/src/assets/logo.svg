@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="200" height="200">
+  <defs>
+    <clipPath id="shield-clip">
+      <path d="M100 8 L180 40 L180 110 Q180 160 100 192 Q20 160 20 110 L20 40 Z"/>
+    </clipPath>
+  </defs>
+
+  <!-- Shield background -->
+  <path d="M100 8 L180 40 L180 110 Q180 160 100 192 Q20 160 20 110 L20 40 Z"
+        fill="#006b68" stroke="#fdb71a" stroke-width="4"/>
+
+  <!-- Shield inner border -->
+  <path d="M100 18 L170 46 L170 110 Q170 154 100 182 Q30 154 30 110 L30 46 Z"
+        fill="none" stroke="#fdb71a" stroke-width="1.5" opacity="0.6"/>
+
+  <!-- Football pentagon pattern (center) -->
+  <circle cx="100" cy="100" r="38" fill="white" opacity="0.12"/>
+  <circle cx="100" cy="100" r="36" fill="none" stroke="white" stroke-width="1" opacity="0.4"/>
+
+  <!-- Football lines -->
+  <line x1="100" y1="64" x2="100" y2="136" stroke="white" stroke-width="1" opacity="0.3"/>
+  <line x1="68"  y1="82" x2="132" y2="118" stroke="white" stroke-width="1" opacity="0.3"/>
+  <line x1="68"  y1="118" x2="132" y2="82" stroke="white" stroke-width="1" opacity="0.3"/>
+
+  <!-- Letter B -->
+  <text x="72" y="108"
+        font-family="Arial Black, Arial" font-weight="900"
+        font-size="42" fill="white"
+        text-anchor="middle" dominant-baseline="central"
+        letter-spacing="-2">B</text>
+
+  <!-- Gold accent bar bottom of shield -->
+  <path d="M60 148 Q100 162 140 148 L138 156 Q100 170 62 156 Z"
+        fill="#fdb71a" opacity="0.9"/>
+
+  <!-- Text BSDC -->
+  <text x="100" y="152"
+        font-family="Arial" font-weight="700"
+        font-size="13" fill="white"
+        text-anchor="middle" letter-spacing="3">BSDC</text>
+
+  <!-- Text FC below -->
+  <text x="100" y="175"
+        font-family="Arial" font-weight="400"
+        font-size="10" fill="#fdb71a"
+        text-anchor="middle" letter-spacing="4">F C</text>
+
+  <!-- Stars top -->
+  <text x="100" y="38"
+        font-family="Arial" font-size="10"
+        fill="#fdb71a" text-anchor="middle">★ ★ ★</text>
+</svg>

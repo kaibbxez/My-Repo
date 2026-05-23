@@ -1,0 +1,25 @@
+﻿<div class="page">
+  <h2 class="page-title">Bảng xếp hạng</h2>
+  <div *ngIf="loading" class="loading">Đang tải...</div>
+  <div *ngIf="error" class="error">{{error}}</div>
+  <table *ngIf="!loading && players.length" class="table">
+    <thead>
+      <tr>
+        <th>#</th><th>Cầu thủ</th><th>Bàn thắng</th>
+        <th>Kiến tạo</th><th>Thẻ vàng</th><th>Thẻ đỏ</th><th>Rating</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let p of players; let i = index" [class.top3]="i < 3">
+        <td>{{i+1}}</td>
+        <td>{{p.name}}</td>
+        <td>{{p.goals}}</td>
+        <td>{{p.assists}}</td>
+        <td>{{p.yellow}}</td>
+        <td>{{p.red}}</td>
+        <td>{{p.rating}}</td>
+      </tr>
+    </tbody>
+  </table>
+  <div *ngIf="!loading && !players.length && !error" class="empty">Chưa có dữ liệu</div>
+</div>

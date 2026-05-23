@@ -1,0 +1,127 @@
+<div class="mf-wrap">
+  <div class="mf-header">
+    <h3>{{isEdit ? "Sửa thành viên" : "Thêm thành viên mới"}}</h3>
+    <button type="button" (click)="cancelled.emit()" class="mf-close">×</button>
+  </div>
+
+  <div *ngIf="error" class="mf-error-banner">{{error}}</div>
+
+  <form [formGroup]="form" (ngSubmit)="submit()">
+    <div class="mf-grid">
+
+      <!-- Họ tên — tất cả đều sửa được -->
+      <div class="mf-field full">
+        <label>Họ tên <span class="req">*</span></label>
+        <input formControlName="name" [class.is-invalid]="err('name')" placeholder="Nguyễn Văn A"/>
+        <div class="err-msg" *ngIf="err('name','required')">Vui lòng nhập họ tên</div>
+      </div>
+
+      <!-- Email -->
+      <div class="mf-field">
+        <label>Email <span class="req">*</span></label>
+        <input formControlName="email" type="email" [class.is-invalid]="err('email')" placeholder="email@gmail.com"/>
+        <div class="err-msg" *ngIf="err('email','required')">Vui lòng nhập email</div>
+        <div class="err-msg" *ngIf="err('email','email')">Email không đúng định dạng</div>
+      </div>
+
+      <!-- Chức danh — chỉ Administrator -->
+      <div class="mf-field" *ngIf="isAdminMode">
+        <label>Chức danh</label>
+        <select formControlName="title">
+          <option *ngFor="let t of titles" [value]="t">{{t || "(Không có)"}}</option>
+        </select>
+      </div>
+
+      <!-- Số điện thoại — tất cả đều sửa được -->
+      <div class="mf-field">
+        <label>Số điện thoại</label>
+        <input formControlName="phone" placeholder="09xxxxxxxx"/>
+      </div>
+
+      <!-- Vị trí thi đấu — tất cả đều sửa được -->
+      <div class="mf-field full">
+        <label>Vị trí thi đấu</label>
+        <div class="pos-group">
+          <label class="pos-item" *ngFor="let p of positions">
+            <input type="checkbox" [checked]="isPositionSelected(p.value)" (change)="togglePosition(p.value)"/>
+            <span class="pos-badge" [style.background]="p.color">{{p.label}}</span>
+          </label>
+        </div>
+      </div>
+
+      <!-- Ngày gia nhập — Administrator và Manager -->
+      <div class="mf-field" *ngIf="isAdminMode || isManagerMode">
+        <label>Ngày gia nhập</label>
+        <input formControlName="joined_date" type="date"/>
+      </div>
+
+      <!-- Điểm đánh giá — chỉ Administrator -->
+      <div class="mf-field" *ngIf="isAdminMode">
+        <label>Điểm đánh giá <span class="hint">(50–99)</span></label>
+        <input formControlName="rating" type="number" min="50" max="99"
+               [class.is-invalid]="err('rating')"/>
+        <div class="err-msg" *ngIf="err('rating','min') || err('rating','max')">Điểm phải từ 50 đến 99</div>
+      </div>
+
+      <!-- Quyền hệ thống — chỉ Administrator -->
+      <div class="mf-field" *ngIf="isAdminMode">
+        <label>Quyền hệ thống</label>
+        <select formControlName="role">
+          <option *ngFor="let r of roles" [value]="r.value">{{r.label}}</option>
+        </select>
+      </div>
+
+      <!-- Trạng thái — chỉ Administrator khi edit -->
+      <div class="mf-field" *ngIf="isAdminMode && isEdit">
+        <label>Trạng thái</label>
+        <select formControlName="status">
+          <option *ngFor="let s of statuses" [value]="s.value">{{s.label}}</option>
+        </select>
+      </div>
+
+      <!-- Ảnh đại diện — tất cả đều sửa được -->
+      <div class="mf-field full">
+        <label>Ảnh đại diện <span class="hint">(URL, tuỳ chọn)</span></label>
+        <input formControlName="avatarUrl" placeholder="https://..."/>
+      </div>
+
+    </div>
+
+    <div class="mf-footer">
+      <button type="button" (click)="cancelled.emit()" class="btn-cancel">Hủy</button>
+      <button type="submit" [disabled]="saving" class="btn-primary">
+        {{saving ? "Đang lưu..." : (isEdit ? "Cập nhật" : "Thêm mới")}}
+      </button>
+    </div>
+  </form>
+
+  <!-- Ghi chú nội bộ — chỉ hiện khi chỉnh sửa và có quyền -->
+  <div *ngIf="isEdit && canComment" class="mf-comments">
+    <h4 class="mf-comments-title">
+      <i class="fa fa-cloud"></i> Ghi chú nội bộ
+    </h4>
+    <div class="mf-comment-input">
+      <textarea [(ngModel)]="newComment" [ngModelOptions]="{standalone:true}"
+        placeholder="Nhập nội dung ghi chú..." rows="2"
+        class="mf-comment-textarea"></textarea>
+      <button type="button" (click)="addComment()"
+        [disabled]="savingComment || !newComment.trim()"
+        class="btn-primary" style="font-size:12px;padding:6px 14px;align-self:flex-end">
+        {{savingComment ? "Đang lưu..." : "Lưu ghi chú"}}
+      </button>
+    </div>
+    <div *ngIf="loadingComments" class="loading" style="font-size:12px;padding:8px 0">Đang tải ghi chú...</div>
+    <div class="mf-comment-list">
+      <div *ngFor="let c of comments" class="mf-comment-item">
+        <div class="mf-comment-meta">
+          <span class="mf-comment-author">{{c.authorName}}</span>
+          <span class="mf-comment-time">{{c.createdAt | date:"dd/MM/yyyy HH:mm"}}</span>
+        </div>
+        <div class="mf-comment-content">{{c.content}}</div>
+      </div>
+      <div *ngIf="!loadingComments && !comments.length" class="mf-comment-empty">
+        Chưa có ghi chú nào
+      </div>
+    </div>
+  </div>
+</div>
