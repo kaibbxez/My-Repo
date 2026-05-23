@@ -1,12 +1,11 @@
 node_modules/
-.env
-*.env.local
-secrets/
-*.json.key
 dist/
 .angular/
 
-# SSH keys
+# Secrets & credentials — không commit lên git
+.env
+*.env.local
+api/secrets/
 Namnd@1995
 Namnd@1995.pub
 
